@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>113年篩選測驗數學科5年級試卷</title>
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: "PingFang TC", "Helvetica Neue", Helvetica, Arial, sans-serif; background-color: #f3f4f6; }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        // 分數顯示元件 (分子在上、分母在下)
+        const Fraction = ({ whole, top, bottom }) => (
+            <span className="inline-flex items-center mx-1 align-middle">
+                {whole && <span className="mr-0.5">{whole}</span>}
+                <span className="inline-flex flex-col items-center justify-center text-[0.85em] leading-none" style={{ transform: 'translateY(-0.1em)' }}>
+                    <span className="border-b border-black w-full text-center pb-[1px]">{top}</span>
+                    <span className="pt-[1px]">{bottom}</span>
+                </span>
+            </span>
+        );
+
+        const quizData = [
+            { 
+                id: 1, 
+                text: "如圖，面ABCD與下列哪個面互相平行？", 
+                image: (
+                    <svg width="220" height="150" viewBox="0 0 220 150" className="mx-auto my-4 text-gray-800">
+                        <rect x="70" y="20" width="100" height="70" fill="none" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
+                        <rect x="30" y="60" width="100" height="70" fill="none" stroke="currentColor" strokeWidth="2" />
+                        <line x1="30" y1="60" x2="70" y2="20" stroke="currentColor" strokeWidth="2" />
+                        <line x1="130" y1="60" x2="170" y2="20" stroke="currentColor" strokeWidth="2" />
+                        <line x1="130" y1="130" x2="170" y2="90" stroke="currentColor" strokeWidth="2" />
+                        <line x1="30" y1="130" x2="70" y2="90" stroke="currentColor" strokeWidth="2" strokeDasharray="4 4" />
+                        <text x="65" y="15" fill="currentColor" fontWeight="bold">A</text>
+                        <text x="175" y="15" fill="currentColor" fontWeight="bold">D</text>
+                        <text x="15" y="60" fill="currentColor" fontWeight="bold">B</text>
+                        <text x="135" y="60" fill="currentColor" fontWeight="bold">C</text>
+                        <text x="65" y="105" fill="currentColor" fontWeight="bold">E</text>
+                        <text x="175" y="95" fill="currentColor" fontWeight="bold">H</text>
+                        <text x="15" y="140" fill="currentColor" fontWeight="bold">F</text>
+                        <text x="135" y="140" fill="currentColor" fontWeight="bold">G</text>
+                    </svg>
+                ),
+                options: ["面ABFE", "面BCGF", "面CDHG", "面EFGH"], 
+                correct: 4 
+            },
+            { 
+                id: 2, 
+                text: "如圖，每個小方格的面積都是1平方公分，請問灰色圖形的面積是多少平方公分？", 
+                image: <img src="2.png" alt="題目2圖示" className="mx-auto my-4 max-h-60 object-contain" />,
+                options: ["12", "24", "30", "35"], 
+                correct: 2 
+            },
+            { 
+                id: 3, 
+                text: "一盒月餅有5個，8個月餅相當於多少盒？", 
+                options: [<Fraction top="8" bottom="5" />, <Fraction top="5" bottom="8" />, "40", "13"], 
+                correct: 1 
+            },
+            { 
+                id: 4, 
+                text: "「機器一小時可做出5600顆糖果，100顆裝一包，一天做3小時，7天可以做出多少包糖果？」下列哪個算式可以算出正確答案？", 
+                options: ["5600 - 100 × 3 × 7", "(5600 - 100) ÷ 3 × 7", "5600 ÷ (100 × 3) × 7", "(5600 ÷ 100) × 3 × 7"], 
+                correct: 4 
+            },
+            { 
+                id: 5, 
+                text: <span>下列哪個數和 <Fraction whole="2" top="8" bottom="12" /> 一樣大？</span>, 
+                options: [<Fraction whole="2" top="4" bottom="8" />, <Fraction whole="2" top="2" bottom="3" />, <Fraction whole="1" top="8" bottom="6" />, <Fraction top="28" bottom="12" />], 
+                correct: 2 
+            },
+            { 
+                id: 6, 
+                text: "已知 57 × 3 + 57 × □ = 57 × 10，□ 內要填入哪個數？", 
+                options: ["7", "10", "13", "60"], 
+                correct: 1 
+            },
+            { 
+                id: 7, 
+                text: "下圖是一個平行四邊形，∠A=120度，∠B=60度，請問∠C是多少度？", 
+                image: (
+                    <svg width="260" height="140" viewBox="0 0 260 140" className="mx-auto my-4 text-gray-800">
+                        <polygon points="80,30 240,30 180,110 20,110" fill="#f3f4f6" stroke="currentColor" strokeWidth="2"/>
+                        <text x="65" y="25" fill="currentColor" fontWeight="bold">A</text>
+                        <text x="245" y="25" fill="currentColor" fontWeight="bold">D</text>
+                        <text x="10" y="115" fill="currentColor" fontWeight="bold">B</text>
+                        <text x="190" y="115" fill="currentColor" fontWeight="bold">C</text>
+                        <text x="85" y="50" fill="currentColor" fontSize="14">120°</text>
+                        <text x="35" y="100" fill="currentColor" fontSize="14">60°</text>
+                    </svg>
+                ),
+                options: ["30", "60", "120", "180"], 
+                correct: 3 
+            },
+            { 
+                id: 8, 
+                text: "已知 985 × 876 = 862860，請問 9.85 × 8.76 = ?", 
+                options: ["8.6286", "86.286", "862.86", "8628.6"], 
+                correct: 2 
+            },
+            { 
+                id: 9, 
+                text: "用四捨五入法將「3.5748」取概數到小數點後第二位的結果是多少？", 
+                options: ["3.5", "3.57", "3.58", "3.6"], 
+                correct: 2 
+            },
+            { 
+                id: 10, 
+                text: "下列何者是三角形三個角的角度？", 
+                options: ["30°、30°、30°", "30°、30°、40°", "30°、30°、60°", "30°、30°、120°"], 
+                correct: 4 
+            },
+            { 
+                id: 11, 
+                text: "如圖，立體形體的體積是多少立方公分？", 
+                image: <img src="11.png" alt="題目11圖示" className="mx-auto my-4 max-h-60 object-contain" />,
+                options: ["64", "72", "136", "168"], 
+                correct: 2 
+            },
+            { 
+                id: 12, 
+                text: "已知18的倍數：18、36、54、72、90。下列何者是18和24的最小公倍數？", 
+                options: ["6", "36", "48", "72"], 
+                correct: 4 
+            },
+            { 
+                id: 13, 
+                text: <span>如圖，灰色部份是 <Fraction top="5" bottom="6" /> 圓，請問它的圓心角是多少度？</span>, 
+                image: (
+                    <svg width="200" height="200" viewBox="0 0 200 200" className="mx-auto my-4 text-gray-800">
+                        <path d="M 100 100 L 100 20 A 80 80 0 1 0 169.28 60 Z" fill="#9ca3af" stroke="currentColor" strokeWidth="2"/>
+                        <path d="M 100 100 L 100 20 A 80 80 0 0 1 169.28 60 Z" fill="white" stroke="currentColor" strokeWidth="2"/>
+                        <circle cx="100" cy="100" r="3" fill="currentColor" />
+                    </svg>
+                ),
+                options: ["60", "150", "300", "360"], 
+                correct: 3 
+            },
+            { 
+                id: 14, 
+                text: "有一張長30公分、寬24公分的長方形紙板，全部裁成一樣大小的正方形小卡，正方形小卡的邊長最長可能是多少公分？", 
+                options: ["2", "3", "6", "120"], 
+                correct: 3 
+            },
+            { 
+                id: 15, 
+                text: "如圖，塗色三角形的面積是多少平方公分？", 
+                image: <img src="15.png" alt="題目15圖示" className="mx-auto my-4 max-h-60 object-contain" />,
+                options: ["6", "9", "12", "18"], 
+                correct: 2 
+            },
+            { 
+                id: 16, 
+                text: "算算看，28 + (36 - 12 ÷ 3) = ?", 
+                options: ["36", "60", "84", "252"], 
+                correct: 2 
+            },
+            { 
+                id: 17, 
+                text: "在1.234中，2代表2個0.1。請問2個0.1也可以說是多少個0.001？", 
+                options: ["0.2", "2", "200", "2000"], 
+                correct: 3 
+            },
+            { 
+                id: 18, 
+                text: "一盒巧克力有18顆。老師將3盒巧克力全部平分給9位小朋友，請問每位小朋友可以分到多少盒巧克力？", 
+                options: ["3", "6", <Fraction top="18" bottom="9" />, <Fraction top="3" bottom="9" />], 
+                correct: 4 
+            },
+            { 
+                id: 19, 
+                text: <span>一瓶果汁3公升，<Fraction top="3" bottom="8" /> 瓶果汁有多少公升？</span>, 
+                options: [<Fraction top="9" bottom="8" />, <Fraction top="6" bottom="8" />, <Fraction top="9" bottom="24" />, <Fraction top="3" bottom="24" />], 
+                correct: 1 
+            },
+            { 
+                id: 20, 
+                text: "「25 ÷ 7 = ( ) ... ( )，求商到小數點後第一位，並寫出餘數。」下列敘述何者正確？", 
+                options: ["商是3.5，餘數是0.5", "商是3.5，餘數是5", "商是3.6，餘數是0.01", "商是35，餘數是5"], 
+                correct: 1 
+            },
+            { 
+                id: 21, 
+                text: "哥哥打工5小時賺965元，姊姊打工12小時賺2400元。誰平均每小時打工賺的錢比較多？多幾元？", 
+                options: ["姊姊比較多，多7元", "姊姊比較多，多200元", "哥哥比較多，多7元", "哥哥比較多，多193元"], 
+                correct: 1 
+            },
+            { 
+                id: 22, 
+                text: "下列哪組長度的吸管無法圍成三角形？", 
+                options: ["8公分、8公分、8公分", "9公分、8公分、7公分", "10公分、12公分、14公分", "11公分、11公分、22公分"], 
+                correct: 4 
+            },
+            { 
+                id: 23, 
+                text: <span>把 <Fraction top="2" bottom="15" /> 公斤的米平分裝成3包，請問每包重多少公斤？</span>, 
+                options: [<Fraction top="2" bottom="5" />, <Fraction top="6" bottom="15" />, <Fraction top="2" bottom="45" />, <Fraction top="6" bottom="45" />], 
+                correct: 3 
+            },
+            { 
+                id: 24, 
+                text: "下列哪種角錐有8個面？", 
+                options: ["六角錐", "七角錐", "八角錐", "九角錐"], 
+                correct: 2 
+            },
+            { 
+                id: 25, 
+                text: <span>空桶重 <Fraction top="2" bottom="5" /> 公斤，裝了一些水之後，重 <Fraction top="5" bottom="6" /> 公斤，裝入的水是多少公斤？</span>, 
+                options: [<Fraction top="3" bottom="30" />, <Fraction top="13" bottom="30" />, <Fraction whole="1" top="7" bottom="30" />, "3"], 
+                correct: 2 
+            }
+        ];
+
+        function App() {
+            const [answers, setAnswers] = useState({});
+            const [isSubmitted, setIsSubmitted] = useState(false);
+            const [score, setScore] = useState(0);
+            const [errorMsg, setErrorMsg] = useState('');
+
+            const handleOptionChange = (questionId, optionIndex) => {
+                if (isSubmitted) return;
+                setAnswers(prev => ({
+                    ...prev,
+                    [questionId]: optionIndex + 1
+                }));
+                setErrorMsg('');
+            };
+
+            const handleSubmit = () => {
+                if (Object.keys(answers).length < quizData.length) {
+                    setErrorMsg(`您還有 ${quizData.length - Object.keys(answers).length} 題未作答，請完成所有題目後再交卷。`);
+                    return;
+                }
+                
+                let currentScore = 0;
+                quizData.forEach(q => {
+                    if (answers[q.id] === q.correct) {
+                        currentScore += 4; // 100分 / 25題 = 4分/題
+                    }
+                });
+                
+                setScore(currentScore);
+                setIsSubmitted(true);
+                window.scrollTo(0, 0);
+            };
+
+            const resetQuiz = () => {
+                setAnswers({});
+                setIsSubmitted(false);
+                setScore(0);
+                window.scrollTo(0, 0);
+            };
+
+            const wrongAnswers = quizData.filter(q => answers[q.id] !== q.correct);
+
+            return (
+                <div className="max-w-4xl mx-auto p-4 md:p-8">
+                    <div className="bg-white rounded-lg shadow-md p-6 mb-8 border-t-8 border-blue-600">
+                        <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">113年基本學習內容標準化評量-篩選測驗</h1>
+                        <h2 className="text-xl text-center text-gray-600 mb-6">五年級數學科試卷</h2>
+                        
+                        {!isSubmitted ? (
+                            <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
+                                <p className="text-sm text-blue-800">作答說明：本測驗共25題。每題均為四選一的選擇題，請仔細檢查，不要遺漏任何題目。</p>
+                            </div>
+                        ) : null}
+                    </div>
+
+                    {isSubmitted ? (
+                        <div className="bg-white rounded-lg shadow-md p-6 mb-8 animate-fade-in">
+                            <h2 className="text-2xl font-bold text-center mb-6">測驗結果</h2>
+                            <div className="flex justify-center items-center mb-8">
+                                <div className={`text-5xl font-extrabold ${score >= 72 ? 'text-green-600' : 'text-red-600'}`}>
+                                    {score} <span className="text-2xl text-gray-500">分</span>
+                                </div>
+                            </div>
+
+                            {wrongAnswers.length > 0 ? (
+                                <div>
+                                    <h3 className="text-xl font-bold text-red-600 border-b-2 border-red-200 pb-2 mb-6">錯誤題目分析</h3>
+                                    <div className="space-y-6">
+                                        {wrongAnswers.map(q => (
+                                            <div key={q.id} className="bg-red-50 p-4 rounded-md border border-red-100">
+                                                <p className="font-semibold text-gray-800 mb-3 flex flex-wrap items-center">
+                                                    <span className="mr-2">{q.id}.</span> {q.text}
+                                                </p>
+                                                {q.image && (
+                                                    <div className="flex justify-center w-full mb-4 bg-white rounded py-2 border border-red-100">
+                                                        {q.image}
+                                                    </div>
+                                                )}
+                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+                                                    <div className="bg-white p-3 rounded border border-gray-200">
+                                                        <span className="text-gray-500 block mb-1">您的作答：</span>
+                                                        <span className="text-red-600 font-medium line-through">
+                                                            {answers[q.id] ? <React.Fragment>({answers[q.id]}) {q.options[answers[q.id] - 1]}</React.Fragment> : '未作答'}
+                                                        </span>
+                                                    </div>
+                                                    <div className="bg-green-50 p-3 rounded border border-green-200">
+                                                        <span className="text-gray-500 block mb-1">正確答案：</span>
+                                                        <span className="text-green-700 font-bold">
+                                                            <React.Fragment>({q.correct}) {q.options[q.correct - 1]}</React.Fragment>
+                                                        </span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+                            ) : (
+                                <div className="text-center p-8 bg-green-50 rounded-lg border border-green-200">
+                                    <p className="text-2xl text-green-700 font-bold">全對！表現非常優異！</p>
+                                </div>
+                            )}
+
+                            <div className="mt-8 text-center">
+                                <button 
+                                    onClick={resetQuiz}
+                                    className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-200"
+                                >
+                                    重新測驗
+                                </button>
+                            </div>
+                        </div>
+                    ) : (
+                        <div className="space-y-8">
+                            {quizData.map((q) => (
+                                <div key={q.id} className="bg-white rounded-lg shadow-sm p-6 border border-gray-200 hover:shadow-md transition duration-200">
+                                    <h3 className="text-lg font-medium text-gray-800 mb-4 leading-relaxed flex items-center flex-wrap">
+                                        <span className="inline-block w-8 font-bold text-blue-600 self-start">{q.id}.</span> 
+                                        <span className="flex-1">{q.text}</span>
+                                    </h3>
+                                    
+                                    {/* 渲染題目圖片 */}
+                                    {q.image && (
+                                        <div className="flex justify-center w-full mb-6">
+                                            {q.image}
+                                        </div>
+                                    )}
+
+                                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-8">
+                                        {q.options.map((opt, index) => (
+                                            <label 
+                                                key={index} 
+                                                className={`flex items-center p-3 rounded cursor-pointer border transition duration-150 ${
+                                                    answers[q.id] === index + 1 
+                                                        ? 'bg-blue-50 border-blue-500 text-blue-700' 
+                                                        : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
+                                                }`}
+                                            >
+                                                <input 
+                                                    type="radio" 
+                                                    name={`question-${q.id}`} 
+                                                    value={index + 1}
+                                                    checked={answers[q.id] === index + 1}
+                                                    onChange={() => handleOptionChange(q.id, index)}
+                                                    className="w-5 h-5 text-blue-600 focus:ring-blue-500 mr-3 shrink-0"
+                                                />
+                                                <span className="font-medium text-sm md:text-base flex items-center">
+                                                    ({index + 1}) <span className="ml-1">{opt}</span>
+                                                </span>
+                                            </label>
+                                        ))}
+                                    </div>
+                                </div>
+                            ))}
+
+                            {errorMsg && (
+                                <div className="bg-red-100 border-l-4 border-red-500 text-red-700 p-4 rounded text-center font-bold">
+                                    {errorMsg}
+                                </div>
+                            )}
+
+                            <div className="text-center pt-6 pb-12">
+                                <button 
+                                    onClick={handleSubmit}
+                                    className="bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold py-4 px-12 rounded-full shadow-lg transition duration-200 transform hover:scale-105"
+                                >
+                                    完成交卷
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                </div>
+            );
+        }
+
+        const root = ReactDOM.createRoot(document.getElementById('root'));
+        root.render(<App />);
+    </script>
+</body>
+</html>
