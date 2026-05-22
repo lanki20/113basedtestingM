@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>113年篩選測驗數學科5年級試卷</title>
+    <title>113年篩選測驗5年級試卷</title>
     <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
@@ -29,7 +29,8 @@
             </span>
         );
 
-        const quizData = [
+        // 數學科測驗資料
+        const mathQuizData = [
             { 
                 id: 1, 
                 text: "如圖，面ABCD與下列哪個面互相平行？", 
@@ -221,11 +222,90 @@
             }
         ];
 
+        // 國語科測驗資料
+        const chineseQuizData = [
+            { id: 1, text: "下面選項「」中的國字，哪個字音前後相同？", options: ["「參」加人數／「慘」痛經驗", "大樓「崩」塌／連「蹦」帶跳", "有氧舞「蹈」／收割「稻」子", "船「艙」進水／「創」造奇蹟"], correct: 3 },
+            { id: 2, text: "下面句子中的「稱」，和哪個選項的「稱」字音相同？\n數學課時，老師教我們認識對「稱」圖形。", options: ["「稱」兄道弟", "「稱」霸天下", "「稱」心如意", "「稱」讚不已"], correct: 3 },
+            { id: 3, text: "下面「」中的注音寫成國字，依序排列，哪個正確？\n雖然他工作很忙「ㄌㄨˋ」，也會利用空閒四處拍照，記「ㄌㄨˋ」生活。", options: ["碌／碌", "錄／錄", "錄／碌", "碌／錄"], correct: 4 },
+            { id: 4, text: "下面的□，依序填入的國字，哪個正確？\n池上是東部的一個寧□小鎮，深□藝術家的喜愛。", options: ["淨／穫", "淨／獲", "靜／獲", "靜／穫"], correct: 3 },
+            { id: 5, text: "下面「」中的國字，哪個使用正確？", options: ["她講話一向簡單明「遼」，一點也不囉嗦", "你的傷勢非常嚴重，需要緊急送醫治「療」", "看到「療」闊的原野，我不禁感覺自己很渺小", "媽媽聽到弟弟「嘹」亮的哭聲，心想他是餓了吧"], correct: 4 },
+            { id: 6, text: "下面句子中，「耳目一新」的意思是什麼？\n原本破舊的遊樂場經過整修後，讓人「耳目一新」。", options: ["從以前到現在，一直覺得很新奇", "和過去不一樣，讓人很有新鮮感", "遊樂設施經過擦拭，像新的一樣", "遊樂設施更換設備，有新的音響"], correct: 2 },
+            { id: 7, text: "下面句子中的「擁抱」，哪個意思和其他三者不同？", options: ["大家「擁抱」希望，就有可能創造奇蹟", "我們「擁抱」夢想，世界將因此而更美好", "寒夜裡，登山客緊緊的「擁抱」在一起取暖", "我和家人在山林間漫步，展開雙手「擁抱」春天"], correct: 3 },
+            { id: 8, text: "下面句子中的□，填入哪個最適當？\n即使大家不看好他，但他的□個性，無論失敗多少次，都不輕易屈服。", options: ["保守", "好強", "善良", "莽撞"], correct: 2 },
+            { id: 9, text: "下面句子中的□，填入哪個最適當？\n這齣戲接下來的劇情發展，保證精采，請大家□。", options: ["目瞪口呆", "目不轉睛", "拭目以待", "賞心悅目"], correct: 3 },
+            { id: 10, text: "下面句子「」中的語詞，哪個使用最適當？", options: ["小名很會鼓勵人，經常「嘲諷」朋友", "他做事「俐落」，總要三催四請才會完成", "老師的聲音「洪亮」，我坐在前面都聽不清楚", "兒童劇團很受歡迎，經常到各地「巡迴」演出"], correct: 4 },
+            { id: 11, text: "下面這段文字，店員是怎樣的態度？\n午餐時間，便利商店湧入非常多的顧客。店員一下子結帳，一下子取貨，一下子加熱餐點，一下子泡咖啡，都很有條理，不會出錯。", options: ["隨隨便便", "抱怨連連", "和藹親切", "不慌不忙"], correct: 4 },
+            { id: 12, text: "下面這句話，哪個選項最能表達它的意思？\n分享的快樂，遠勝過獨自擁有。", options: ["只有獨享才可感受到快樂", "不能和人分享就無法快樂", "分享比獨享更能讓人快樂", "分享與獨享都會使人快樂"], correct: 3 },
+            { id: 13, text: "下面這段文字，哪個選項最能說明它的重點？\n小可因為爸爸工作調動，必須搬家和轉學。幸好現在網路很發達，可以用LINE、IG等通訊軟體，和同學繼續保持聯繫。", options: ["科技進步，使距離不再是距離", "交通發達，縮短彼此間的距離", "同學感情好，不會因分開而疏離", "轉學太突然，來不及和同學道別"], correct: 1 },
+            { 
+                id: 14, 
+                articleTitle: "請閱讀以下短文，並回答第14題：",
+                articleText: "在臺灣舉辦的「異國料理之王」大賽，針對參賽料理，評審的評論如下：\n韓國料理(石鍋拌飯)：這石鍋不夠高溫，無法製造出鍋巴的效果。\n泰國料理(清蒸檸檬魚)：檸檬和魚露醬讓腥味變淡了，使魚肉口感鮮美細嫩。\n印度料理(雞肉咖哩飯)：馬鈴薯應該切塊，泥狀少了咀嚼的口感。\n比賽結果，獲得冠軍的是□料理。",
+                text: "下面這段文字的□處，填入哪個最適當？", 
+                options: ["臺灣", "韓國", "泰國", "印度"], 
+                correct: 3 
+            },
+            { id: 15, text: "下面句子中的□，依序填入哪個最適當？\n□空想一千次，□去做一次。", options: ["因為／所以", "與其／不如", "不但／而且", "雖然／但是"], correct: 2 },
+            { id: 16, text: "下面甲、乙、丙、丁應如何排列，才能使文意通順？\n甲、不過，人類能變得堅強\n乙、也正是從認清自己的脆弱那刻開始\n丙、電影《緊急迫降》的劇情與民航機遭受病毒恐攻有關\n丁、電影告訴我們：當生命受到威脅時，人類會膽小脆弱", options: ["丙乙甲丁", "丙丁甲乙", "丁乙甲丙", "丁丙乙甲"], correct: 2 },
+            { id: 17, text: "根據文意，□中依序填入哪一組標點符號最適當？\n阿公說：□有健康的身體，才有樂觀的態度□有樂觀的態度，才有精采的人生。□", options: ["（　）", "「 ； 」", "（ ： ）", "： ）"], correct: 2 },
+            { 
+                id: 18, 
+                articleTitle: "請閱讀以下文章，並回答18~20題：",
+                articleText: "從前，有一對鴿子生活在一起。秋天到了，果子成熟了，他們便一起外出採果。不久，果子就把他們的鳥巢堆得滿滿的。\n\n經過一天、二天……在不斷的風吹日晒下，果子漸漸的乾了，整巢的果子看起來只剩下一半。於是，雄鴿責怪雌鴿說：「我們採果子採得這麼辛苦，妳竟然偷偷的把果子吃到只剩下一半。」\n\n雌鴿急忙解釋說：「我沒有偷吃，我不知道為什麼果子會減少。」雄鴿聽了，非常生氣的說：「如果不是妳偷吃，果子怎麼會減少呢？」這時，憤怒的雄鴿便用尖嘴將雌鴿趕走。\n\n隔了幾天，突然下了一場大雨，果子吸收水氣，很快的回復原狀，又是整巢滿滿的。雄鴿看到這樣的情形，後悔不已的說：「雌鴿確實沒有吃果子，是我冤枉了她。」雄鴿非常傷心，只能不斷的呼喚著「雌鴿！雌鴿！妳在哪裡？妳在哪裡……」。",
+                text: "根據文章，關於鴿子的行為，哪個敘述最適當？", 
+                options: ["雌鴿因為很喜歡果子而把果子吃光光", "雌鴿無法解釋果子看起來變少的原因", "雄鴿想要獨佔果子，就把雌鴿趕走了", "雄鴿怕果子變少，所以整天守在巢裡"], 
+                correct: 2 
+            },
+            { id: 19, text: "根據文章，為什麼果子看起來變少？", options: ["風把果子吹走", "果子被雌鴿吃掉", "太陽把果子晒乾", "果子被雄鴿藏起來"], correct: 3 },
+            { id: 20, text: "這篇文章主要在說明什麼？", options: ["分工合作的價值", "節制飲食的可貴", "彼此信任的重要", "分配資源的智慧"], correct: 3 },
+            { 
+                id: 21, 
+                articleTitle: "請閱讀以下文章，並回答21~23題：",
+                articleText: "單看一隻蜜蜂，並沒有複雜的大腦，但是整個蜂群的分工，超乎想像的複雜。育幼蜂負責養育幼蟲，覓食蜂負責尋找花蜜和花粉，守衛蜂負責防禦外敵，蜂王則負責交配與產卵，並維持蜂群秩序。\n\n蜜蜂的家——蜂巢，由許多正六角形的巢室組成，這些正六角形的每個邊，都可以互相銜接，結構扎實。如此妥善利用空間的方式，既可節省材料，也能使蜂巢不會厚重。蜂巢的特殊結構讓人類得到啟發，並將這種既輕巧又強韌的結構，廣泛應用在生活中，如：房屋隔間、厚紙板紙箱。\n\n近來，世界各地頻傳蜜蜂減少的消息。可能是氣候變化太快，讓牠們無法存活。可能是自然棲地愈來愈少，讓牠們更難找到合適的花。也有科學家認為是受到農藥或寄生蟲的影響。不論蜜蜂減少或消失，都可說是「世界級災難」。",
+                text: "根據文章，有關蜜蜂分工的敘述，哪個最適當？", 
+                options: ["蜂王：保衛蜂巢", "守衛蜂：保護覓食蜂", "育幼蜂：教導幼蜂築巢", "覓食蜂：供應整個蜂群食物"], 
+                correct: 4 
+            },
+            { id: 22, text: "有關蜂巢的說明，下面哪個最適當？", options: ["由各種大小不同的形狀所組成", "特殊結構被人類應用在生活中", "需耗費很多材料才能互相銜接", "結構不但扎實而且非常的厚重"], correct: 2 },
+            { id: 23, text: "文章中哪幾段可以看出蜜蜂的智慧？", options: ["第三段", "第一、二段", "第一、三段", "第一、二、三段"], correct: 2 },
+            { 
+                id: 24, 
+                articleTitle: "請閱讀以下圖文，並回答24~25題：",
+                articleText: "草莓小百科\n生產期：每年的12月到隔年5月，其中2月到4月為盛產期。\n營養價值：冬季的水果中，草莓的維生素C含量名列前茅，10顆就能補足一日維生素C所需。草莓也有多種礦物質，有美白、抗老、抗氧化的功效。\n如何挑選：基本上要挑選硬度適中、大小適中(不一定越大越好)、外表通紅、乾淨鮮亮、沒有碰傷。\n清洗方式：草莓農藥殘留較高，食用草莓前，要在流動的水下仔細清洗，但不要搓揉，以免傷害果皮。清洗完再去除蒂頭，這樣農藥才不會滲入果肉裡面。\n\n臺灣草莓三大品種：\n1. 豐香：圓錐形，大小★★，甜度10~12度(最高可達14度)，香氣豐厚，有時帶有淡淡的牛奶香。\n2. 香水：圓錐形，大小未標示，甜度8~10度，淡雅的香甜。\n3. 戀香：卵形，大小★★★，甜度最高可達16度，濃郁的甜香味。",
+                text: "有關「臺灣草莓三大品種」的敘述，下面哪個最適當？", 
+                options: ["香水草莓通常比豐香草莓大", "香水草莓的甜度比其他兩種低", "豐香草莓與戀香草莓的形狀相同", "戀香草莓濃郁的香味中帶有牛奶香"], 
+                correct: 2 
+            },
+            { id: 25, text: "如果要在草莓季推銷草莓，下面哪個廣告詞不適合？", options: ["夏日消暑的第一選擇", "抗老美白的養顏聖品", "來一場鮮紅的視覺饗宴", "讓你補充滿滿的維生素C"], correct: 1 }
+        ];
+
         function App() {
-            const [answers, setAnswers] = useState({});
-            const [isSubmitted, setIsSubmitted] = useState(false);
-            const [score, setScore] = useState(0);
+            // 狀態管理：目前選擇的科目
+            const [subject, setSubject] = useState('math'); 
+            
+            // 狀態管理：兩個科目的作答、提交與分數
+            const [answersMath, setAnswersMath] = useState({});
+            const [answersChinese, setAnswersChinese] = useState({});
+            const [submittedMath, setSubmittedMath] = useState(false);
+            const [submittedChinese, setSubmittedChinese] = useState(false);
+            const [scoreMath, setScoreMath] = useState(0);
+            const [scoreChinese, setScoreChinese] = useState(0);
             const [errorMsg, setErrorMsg] = useState('');
+
+            // 動態取得當前科目的狀態
+            const quizData = subject === 'math' ? mathQuizData : chineseQuizData;
+            const answers = subject === 'math' ? answersMath : answersChinese;
+            const isSubmitted = subject === 'math' ? submittedMath : submittedChinese;
+            const score = subject === 'math' ? scoreMath : scoreChinese;
+            const setAnswers = subject === 'math' ? setAnswersMath : setAnswersChinese;
+            const setSubmitted = subject === 'math' ? setSubmittedMath : setSubmittedChinese;
+            const setScore = subject === 'math' ? setScoreMath : setScoreChinese;
+
+            // 切換科目的處理函數
+            const handleSubjectSwitch = (newSubject) => {
+                setSubject(newSubject);
+                setErrorMsg('');
+            };
 
             const handleOptionChange = (questionId, optionIndex) => {
                 if (isSubmitted) return;
@@ -250,28 +330,56 @@
                 });
                 
                 setScore(currentScore);
-                setIsSubmitted(true);
+                setSubmitted(true);
                 window.scrollTo(0, 0);
             };
 
             const resetQuiz = () => {
                 setAnswers({});
-                setIsSubmitted(false);
+                setSubmitted(false);
                 setScore(0);
                 window.scrollTo(0, 0);
             };
 
             const wrongAnswers = quizData.filter(q => answers[q.id] !== q.correct);
 
+            // 滾動至頂部與底部的處理函數
+            const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+            const scrollToBottom = () => window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' });
+
             return (
                 <div className="max-w-4xl mx-auto p-4 md:p-8">
-                    <div className="bg-white rounded-lg shadow-md p-6 mb-8 border-t-8 border-blue-600">
+                    {/* 科目切換標籤 */}
+                    <div className="flex justify-center items-center gap-4 mb-6">
+                        <button
+                            onClick={() => handleSubjectSwitch('math')}
+                            className={`py-3 px-10 rounded-full font-bold text-lg transition duration-200 ${
+                                subject === 'math' 
+                                ? 'bg-blue-600 text-white shadow-lg transform scale-105' 
+                                : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
+                            }`}
+                        >
+                            進數學
+                        </button>
+                        <button
+                            onClick={() => handleSubjectSwitch('chinese')}
+                            className={`py-3 px-10 rounded-full font-bold text-lg transition duration-200 ${
+                                subject === 'chinese' 
+                                ? 'bg-green-600 text-white shadow-lg transform scale-105' 
+                                : 'bg-gray-200 text-gray-600 hover:bg-gray-300'
+                            }`}
+                        >
+                            進國語
+                        </button>
+                    </div>
+
+                    <div className={`bg-white rounded-lg shadow-md p-6 mb-8 border-t-8 ${subject === 'math' ? 'border-blue-600' : 'border-green-600'}`}>
                         <h1 className="text-3xl font-bold text-center text-gray-800 mb-2">113年基本學習內容標準化評量-篩選測驗</h1>
-                        <h2 className="text-xl text-center text-gray-600 mb-6">五年級數學科試卷</h2>
+                        <h2 className="text-xl text-center text-gray-600 mb-6">五年級{subject === 'math' ? '數學' : '國語'}科試卷</h2>
                         
                         {!isSubmitted ? (
-                            <div className="bg-blue-50 border-l-4 border-blue-500 p-4 mb-6">
-                                <p className="text-sm text-blue-800">作答說明：本測驗共25題。每題均為四選一的選擇題，請仔細檢查，不要遺漏任何題目。</p>
+                            <div className={`${subject === 'math' ? 'bg-blue-50 border-blue-500 text-blue-800' : 'bg-green-50 border-green-500 text-green-800'} border-l-4 p-4 mb-6`}>
+                                <p className="text-sm">作答說明：本測驗共25題。每題均為四選一的選擇題，請仔細檢查，不要遺漏任何題目。</p>
                             </div>
                         ) : null}
                     </div>
@@ -279,9 +387,43 @@
                     {isSubmitted ? (
                         <div className="bg-white rounded-lg shadow-md p-6 mb-8 animate-fade-in">
                             <h2 className="text-2xl font-bold text-center mb-6">測驗結果</h2>
-                            <div className="flex justify-center items-center mb-8">
-                                <div className={`text-5xl font-extrabold ${score >= 72 ? 'text-green-600' : 'text-red-600'}`}>
-                                    {score} <span className="text-2xl text-gray-500">分</span>
+                            
+                            {/* 總分與錯誤題號總覽 (截圖專區) */}
+                            <div className="flex flex-col md:flex-row justify-center items-center gap-8 mb-8 bg-gray-50 p-6 rounded-xl border border-gray-200 shadow-sm">
+                                <div className="text-center shrink-0">
+                                    <div className="text-gray-500 mb-2 font-medium">測驗得分</div>
+                                    <div className={`text-6xl font-extrabold ${score >= 72 ? 'text-green-600' : 'text-red-600'}`}>
+                                        {score} <span className="text-2xl text-gray-500">分</span>
+                                    </div>
+                                </div>
+                                
+                                <div className="hidden md:block w-px h-24 bg-gray-300"></div>
+                                
+                                <div className="flex-1 w-full md:w-auto">
+                                    <h3 className="text-gray-700 font-bold mb-3 text-center md:text-left">錯誤題號總覽（請截圖此區）：</h3>
+                                    {wrongAnswers.length > 0 ? (
+                                        <div className="flex flex-wrap gap-2 justify-center md:justify-start">
+                                            {wrongAnswers.map(q => (
+                                                <button 
+                                                    key={q.id} 
+                                                    onClick={() => {
+                                                        const el = document.getElementById(`wrong-question-${q.id}`);
+                                                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                                    }}
+                                                    className="bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-md text-lg font-bold border border-red-300 shadow-sm transition-colors cursor-pointer"
+                                                    title={`點擊跳至第 ${q.id} 題解析`}
+                                                >
+                                                    {q.id}
+                                                </button>
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="text-center md:text-left">
+                                            <span className="text-green-700 font-bold bg-green-100 px-4 py-2 rounded-md inline-block border border-green-200">
+                                                無錯題，表現非常優異！
+                                            </span>
+                                        </div>
+                                    )}
                                 </div>
                             </div>
 
@@ -290,8 +432,15 @@
                                     <h3 className="text-xl font-bold text-red-600 border-b-2 border-red-200 pb-2 mb-6">錯誤題目分析</h3>
                                     <div className="space-y-6">
                                         {wrongAnswers.map(q => (
-                                            <div key={q.id} className="bg-red-50 p-4 rounded-md border border-red-100">
-                                                <p className="font-semibold text-gray-800 mb-3 flex flex-wrap items-center">
+                                            <div key={q.id} id={`wrong-question-${q.id}`} className="bg-red-50 p-4 rounded-md border border-red-100 scroll-mt-6">
+                                                {/* 錯誤分析區的閱讀測驗文本 */}
+                                                {q.articleText && (
+                                                    <div className="bg-white p-4 rounded border border-red-200 mb-4 text-gray-700 whitespace-pre-line text-sm">
+                                                        {q.articleTitle && <span className="font-bold block mb-1">{q.articleTitle}</span>}
+                                                        {q.articleText}
+                                                    </div>
+                                                )}
+                                                <p className="font-semibold text-gray-800 mb-3 flex flex-wrap items-center whitespace-pre-line">
                                                     <span className="mr-2">{q.id}.</span> {q.text}
                                                 </p>
                                                 {q.image && (
@@ -302,14 +451,14 @@
                                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
                                                     <div className="bg-white p-3 rounded border border-gray-200">
                                                         <span className="text-gray-500 block mb-1">您的作答：</span>
-                                                        <span className="text-red-600 font-medium line-through">
-                                                            {answers[q.id] ? <React.Fragment>({answers[q.id]}) {q.options[answers[q.id] - 1]}</React.Fragment> : '未作答'}
+                                                        <span className="text-red-600 font-medium line-through flex items-center">
+                                                            {answers[q.id] ? <React.Fragment>({answers[q.id]}) <span className="ml-1">{q.options[answers[q.id] - 1]}</span></React.Fragment> : '未作答'}
                                                         </span>
                                                     </div>
                                                     <div className="bg-green-50 p-3 rounded border border-green-200">
                                                         <span className="text-gray-500 block mb-1">正確答案：</span>
-                                                        <span className="text-green-700 font-bold">
-                                                            <React.Fragment>({q.correct}) {q.options[q.correct - 1]}</React.Fragment>
+                                                        <span className="text-green-700 font-bold flex items-center">
+                                                            <React.Fragment>({q.correct}) <span className="ml-1">{q.options[q.correct - 1]}</span></React.Fragment>
                                                         </span>
                                                     </div>
                                                 </div>
@@ -326,9 +475,9 @@
                             <div className="mt-8 text-center">
                                 <button 
                                     onClick={resetQuiz}
-                                    className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-200"
+                                    className={`${subject === 'math' ? 'bg-blue-600 hover:bg-blue-700' : 'bg-green-600 hover:bg-green-700'} text-white font-bold py-3 px-8 rounded-full shadow-lg transition duration-200`}
                                 >
-                                    重新測驗
+                                    重新測驗此科
                                 </button>
                             </div>
                         </div>
@@ -336,12 +485,20 @@
                         <div className="space-y-8">
                             {quizData.map((q) => (
                                 <div key={q.id} className="bg-white rounded-lg shadow-sm p-6 border border-gray-200 hover:shadow-md transition duration-200">
-                                    <h3 className="text-lg font-medium text-gray-800 mb-4 leading-relaxed flex items-center flex-wrap">
-                                        <span className="inline-block w-8 font-bold text-blue-600 self-start">{q.id}.</span> 
+                                    {/* 渲染閱讀測驗文本區塊 */}
+                                    {q.articleText && (
+                                        <div className="bg-amber-50 p-5 rounded-lg border border-amber-200 mb-6 text-gray-800 leading-relaxed whitespace-pre-line shadow-inner">
+                                            {q.articleTitle && <h4 className="font-bold mb-3 text-lg text-amber-900 border-b border-amber-300 pb-2">{q.articleTitle}</h4>}
+                                            {q.articleText}
+                                        </div>
+                                    )}
+
+                                    <h3 className="text-lg font-medium text-gray-800 mb-4 leading-relaxed flex items-start whitespace-pre-line">
+                                        <span className={`inline-block w-8 font-bold shrink-0 ${subject === 'math' ? 'text-blue-600' : 'text-green-600'}`}>{q.id}.</span> 
                                         <span className="flex-1">{q.text}</span>
                                     </h3>
                                     
-                                    {/* 渲染題目圖片 */}
+                                    {/* 渲染數學題目圖片 */}
                                     {q.image && (
                                         <div className="flex justify-center w-full mb-6">
                                             {q.image}
@@ -349,28 +506,31 @@
                                     )}
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pl-8">
-                                        {q.options.map((opt, index) => (
-                                            <label 
-                                                key={index} 
-                                                className={`flex items-center p-3 rounded cursor-pointer border transition duration-150 ${
-                                                    answers[q.id] === index + 1 
-                                                        ? 'bg-blue-50 border-blue-500 text-blue-700' 
-                                                        : 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100'
-                                                }`}
-                                            >
-                                                <input 
-                                                    type="radio" 
-                                                    name={`question-${q.id}`} 
-                                                    value={index + 1}
-                                                    checked={answers[q.id] === index + 1}
-                                                    onChange={() => handleOptionChange(q.id, index)}
-                                                    className="w-5 h-5 text-blue-600 focus:ring-blue-500 mr-3 shrink-0"
-                                                />
-                                                <span className="font-medium text-sm md:text-base flex items-center">
-                                                    ({index + 1}) <span className="ml-1">{opt}</span>
-                                                </span>
-                                            </label>
-                                        ))}
+                                        {q.options.map((opt, index) => {
+                                            const isChecked = answers[q.id] === index + 1;
+                                            const activeColorClass = subject === 'math' ? 'bg-blue-50 border-blue-500 text-blue-700' : 'bg-green-50 border-green-500 text-green-700';
+                                            const defaultColorClass = 'bg-gray-50 border-gray-200 text-gray-700 hover:bg-gray-100';
+                                            const ringColorClass = subject === 'math' ? 'text-blue-600 focus:ring-blue-500' : 'text-green-600 focus:ring-green-500';
+
+                                            return (
+                                                <label 
+                                                    key={index} 
+                                                    className={`flex items-center p-3 rounded cursor-pointer border transition duration-150 ${isChecked ? activeColorClass : defaultColorClass}`}
+                                                >
+                                                    <input 
+                                                        type="radio" 
+                                                        name={`question-${subject}-${q.id}`} 
+                                                        value={index + 1}
+                                                        checked={isChecked}
+                                                        onChange={() => handleOptionChange(q.id, index)}
+                                                        className={`w-5 h-5 mr-3 shrink-0 ${ringColorClass}`}
+                                                    />
+                                                    <span className="font-medium text-sm md:text-base flex items-center">
+                                                        ({index + 1}) <span className="ml-1">{opt}</span>
+                                                    </span>
+                                                </label>
+                                            );
+                                        })}
                                     </div>
                                 </div>
                             ))}
@@ -384,13 +544,31 @@
                             <div className="text-center pt-6 pb-12">
                                 <button 
                                     onClick={handleSubmit}
-                                    className="bg-indigo-600 hover:bg-indigo-700 text-white text-lg font-bold py-4 px-12 rounded-full shadow-lg transition duration-200 transform hover:scale-105"
+                                    className={`${subject === 'math' ? 'bg-indigo-600 hover:bg-indigo-700' : 'bg-emerald-600 hover:bg-emerald-700'} text-white text-lg font-bold py-4 px-12 rounded-full shadow-lg transition duration-200 transform hover:scale-105`}
                                 >
                                     完成交卷
                                 </button>
                             </div>
                         </div>
                     )}
+
+                    {/* 浮動按鈕：至頂與至底 */}
+                    <div className="fixed bottom-6 right-6 flex flex-col gap-3 z-50 opacity-80 hover:opacity-100 transition-opacity">
+                        <button 
+                            onClick={scrollToTop} 
+                            className="bg-gray-800 hover:bg-gray-700 text-white font-bold w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition duration-200 text-xl"
+                            title="回到頂部"
+                        >
+                            ↑
+                        </button>
+                        <button 
+                            onClick={scrollToBottom} 
+                            className="bg-gray-800 hover:bg-gray-700 text-white font-bold w-12 h-12 rounded-full shadow-lg flex items-center justify-center transition duration-200 text-xl"
+                            title="滑到底部"
+                        >
+                            ↓
+                        </button>
+                    </div>
                 </div>
             );
         }
