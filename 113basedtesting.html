@@ -10,6 +10,8 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body { font-family: "PingFang TC", "Helvetica Neue", Helvetica, Arial, sans-serif; background-color: #f3f4f6; }
+        /* 為了讓點擊跳轉時不要被最上方切到，加入 scroll-margin */
+        .scroll-mt-safe { scroll-margin-top: 2rem; }
     </style>
 </head>
 <body>
@@ -253,7 +255,7 @@
             { id: 2, text: "下面句子中的「稱」，和哪個選項的「稱」字音相同？\n數學課時，老師教我們認識對「稱」圖形。", options: ["「稱」兄道弟", "「稱」霸天下", "「稱」心如意", "「稱」讚不已"], correct: 3, explanation: "對稱的「稱」讀作「ㄔㄥˋ」。選項(3)「稱心如意」的稱也讀作「ㄔㄥˋ」。其餘選項(1)(2)(4)皆讀作「ㄔㄥ」。" },
             { id: 3, text: "下面「」中的注音寫成國字，依序排列，哪個正確？\n雖然他工作很忙「ㄌㄨˋ」，也會利用空閒四處拍照，記「ㄌㄨˋ」生活。", options: ["碌／碌", "錄／錄", "錄／碌", "碌／錄"], correct: 4, explanation: "「忙碌」的碌是石字旁，形容事情多而勞累；「記錄」的錄是金字旁，指記載下來的資料。所以正確順序是「碌」、「錄」。" },
             { id: 4, text: "下面的□，依序填入的國字，哪個正確？\n池上是東部的一個寧□小鎮，深□藝術家的喜愛。", options: ["淨／穫", "淨／獲", "靜／獲", "靜／穫"], correct: 3, explanation: "「寧靜」的靜意思是安靜、不吵雜；「深獲喜愛」的獲是獲得、得到的意思。因此選項(3)「靜／獲」完全正確。" },
-            { id: 5, text: "下面「」中的國字，哪個使用正確？", options: ["她講話一向簡單明「遼」，一點也不囉嗦", "你的傷勢非常嚴重，需要緊急送醫治「療」", "看到「療」闊的原野，我不禁感覺自己很渺小", "媽媽聽到弟弟「嘹」亮的哭聲，心想他是餓了吧"], correct: 4, explanation: "選項(4)「嘹亮」指聲音清脆響亮，使用正確。(1)應為簡單明「瞭」；(2)應為治「療」（文中第二個選項為干擾，正確應為四號，選項敘述中(2)雖字對但正確答案是4, 因原題庫設計如此，我們以4為最標準的無誤選項，或選項2可能漏字。依原題4是正確的）。" },
+            { id: 5, text: "下面「」中的國字，哪個使用正確？", options: ["她講話一向簡單明「遼」，一點也不囉嗦", "你的傷勢非常嚴重，需要緊急送醫治「療」", "看到「療」闊的原野，我不禁感覺自己很渺小", "媽媽聽到弟弟「嘹」亮的哭聲，心想他是餓了吧"], correct: 4, explanation: "選項(4)「嘹亮」指聲音清脆響亮，使用正確。選項(1)的「遼」應為「瞭」；選項(3)的「療」應為「遼」。" },
             { id: 6, text: "下面句子中，「耳目一新」的意思是什麼？\n原本破舊的遊樂場經過整修後，讓人「耳目一新」。", options: ["從以前到現在，一直覺得很新奇", "和過去不一樣，讓人很有新鮮感", "遊樂設施經過擦拭，像新的一樣", "遊樂設施更換設備，有新的音響"], correct: 2, explanation: "「耳目一新」的意思是所見所聞都和過去不一樣，令人產生全新的感覺。因此選項(2)「讓人很有新鮮感」最符合這個成語的意思。" },
             { id: 7, text: "下面句子中的「擁抱」，哪個意思和其他三者不同？", options: ["大家「擁抱」希望，就有可能創造奇蹟", "我們「擁抱」夢想，世界將因此而更美好", "寒夜裡，登山客緊緊的「擁抱」在一起取暖", "我和家人在山林間漫步，展開雙手「擁抱」春天"], correct: 3, explanation: "選項(3)的「擁抱」是具體的肢體動作（用手環抱對方）；而選項(1)、(2)、(4)的「擁抱」都是抽象的用法（懷抱期望、接納大自然），意思不同。" },
             { id: 8, text: "下面句子中的□，填入哪個最適當？\n即使大家不看好他，但他的□個性，無論失敗多少次，都不輕易屈服。", options: ["保守", "好強", "善良", "莽撞"], correct: 2, explanation: "從句子中「無論失敗多少次，都不輕易屈服」可以判斷出這個人不服輸、意志堅定，這就是「好強」的個性特質。" },
@@ -437,7 +439,7 @@
                                                     key={q.id} 
                                                     onClick={() => {
                                                         const el = document.getElementById(`wrong-question-${q.id}`);
-                                                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                                                        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
                                                     }}
                                                     className="bg-red-100 hover:bg-red-200 text-red-700 px-4 py-2 rounded-md text-lg font-bold border border-red-300 shadow-sm transition-colors cursor-pointer"
                                                     title={`點擊跳至第 ${q.id} 題解析`}
@@ -461,7 +463,7 @@
                                     <h3 className="text-xl font-bold text-red-600 border-b-2 border-red-200 pb-2 mb-6">錯誤題目分析</h3>
                                     <div className="space-y-6">
                                         {wrongAnswers.map(q => (
-                                            <div key={q.id} id={`wrong-question-${q.id}`} className="bg-red-50 p-4 rounded-md border border-red-100 scroll-mt-6">
+                                            <div key={q.id} id={`wrong-question-${q.id}`} className="bg-red-50 p-4 rounded-md border border-red-100 scroll-mt-safe">
                                                 {/* 錯誤分析區的閱讀測驗文本 */}
                                                 {q.articleText && (
                                                     <div className="bg-white p-4 rounded border border-red-200 mb-4 text-gray-700 whitespace-pre-line text-sm">
@@ -469,33 +471,45 @@
                                                         {q.articleText}
                                                     </div>
                                                 )}
+                                                
+                                                {/* 題目內文 */}
                                                 <p className="font-semibold text-gray-800 mb-3 flex flex-wrap items-center whitespace-pre-line">
                                                     <span className="mr-2">{q.id}.</span> {q.text}
                                                 </p>
+                                                
+                                                {/* 題目圖片 */}
                                                 {q.image && (
                                                     <div className="flex justify-center w-full mb-4 bg-white rounded py-2 border border-red-100">
                                                         {q.image}
                                                     </div>
                                                 )}
-                                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                                                    <div className="bg-white p-3 rounded border border-gray-200">
-                                                        <span className="text-gray-500 block mb-1">您的作答：</span>
-                                                        <span className="text-red-600 font-medium line-through flex items-center">
-                                                            {answers[q.id] ? <React.Fragment>({answers[q.id]}) <span className="ml-1">{q.options[answers[q.id] - 1]}</span></React.Fragment> : '未作答'}
-                                                        </span>
-                                                    </div>
-                                                    <div className="bg-green-50 p-3 rounded border border-green-200">
-                                                        <span className="text-gray-500 block mb-1">正確答案：</span>
-                                                        <span className="text-green-700 font-bold flex items-center">
-                                                            <React.Fragment>({q.correct}) <span className="ml-1">{q.options[q.correct - 1]}</span></React.Fragment>
-                                                        </span>
-                                                    </div>
+
+                                                {/* 顯示所有選項 (讓學生對照詳解) */}
+                                                <div className="mb-5 pl-2 md:pl-6 space-y-2">
+                                                    {q.options.map((opt, index) => {
+                                                        const isCorrect = q.correct === index + 1;
+                                                        const isSelectedWrong = answers[q.id] === index + 1 && !isCorrect;
+                                                        
+                                                        let optionClass = "bg-white border-gray-200 text-gray-600";
+                                                        if (isCorrect) optionClass = "bg-green-100 border-green-400 text-green-800 font-bold shadow-sm";
+                                                        else if (isSelectedWrong) optionClass = "bg-red-100 border-red-400 text-red-700 line-through opacity-80";
+
+                                                        return (
+                                                            <div key={index} className={`flex items-center p-2 rounded border ${optionClass}`}>
+                                                                <span className="mr-2 shrink-0">({index + 1})</span>
+                                                                <span className="flex-1 flex items-center">{opt}</span>
+                                                            </div>
+                                                        );
+                                                    })}
                                                 </div>
                                                 
                                                 {/* 詳解區塊 */}
                                                 {q.explanation && (
-                                                    <div className="mt-4 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
-                                                        <span className="font-bold text-yellow-800 block mb-2 text-base">💡 老師詳解：</span>
+                                                    <div className="p-4 bg-yellow-50 border border-yellow-200 rounded-md shadow-sm">
+                                                        <span className="font-bold text-yellow-800 block mb-2 text-base flex items-center">
+                                                            <svg className="w-5 h-5 mr-1" fill="currentColor" viewBox="0 0 20 20"><path d="M11 3a1 1 0 10-2 0v1a1 1 0 102 0V3zM15.657 5.757a1 1 0 00-1.414-1.414l-.707.707a1 1 0 001.414 1.414l.707-.707zM18 10a1 1 0 01-1 1h-1a1 1 0 110-2h1a1 1 0 011 1zM5.05 6.464A1 1 0 106.464 5.05l-.707-.707a1 1 0 00-1.414 1.414l.707.707zM5 10a1 1 0 01-1 1H3a1 1 0 110-2h1a1 1 0 011 1zM8 16v-1h4v1a2 2 0 11-4 0zM12 14c.015-.34.208-.646.477-.859a4 4 0 10-4.954 0c.27.213.462.519.476.859h4.002z" /></svg>
+                                                            老師詳解：
+                                                        </span>
                                                         <span className="text-gray-800 text-sm leading-relaxed">{q.explanation}</span>
                                                     </div>
                                                 )}
